@@ -36,7 +36,7 @@ r, err := db.Query("SELECT * FROM pedidos WHERE cliente = ?", nombre)
 
 | GeraSQL | Go |
 |---|---|
-| `INT`, `FLOAT`, `BOOL` | `int64`, `float64`, `bool` |
+| `INT` y `BIGINT`, `FLOAT`, `BOOL` | `int64`, `float64`, `bool` |
 | `JSON` | `json.RawMessage` |
 | `BLOB` | `[]byte` |
 | `DECIMAL`, fechas, `UUID` y `TEXT` | `string` |
