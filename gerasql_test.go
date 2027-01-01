@@ -109,6 +109,10 @@ func TestConector(t *testing.T) {
 
 	// Más de un trozo cifrado en cada sentido
 	largo := strings.Repeat("á", 1000)
+	query("CREATE TABLE enormes (n BIGINT)")
+	query("INSERT INTO enormes VALUES (?)", int64(9223372036854775807))
+	filas([]fila{{"n": int64(9223372036854775807)}}, "SELECT n FROM enormes")
+
 	query("CREATE TABLE largos (id INT PRIMARY KEY, s TEXT)")
 	var esperado []fila
 	for i := 0; i < 60; i++ {

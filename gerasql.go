@@ -358,7 +358,7 @@ func convertir(crudo json.RawMessage, tipo string) (any, error) {
 	switch tipo {
 	case "JSON":
 		return crudo, nil
-	case "INT":
+	case "INT", "BIGINT":
 		return strconv.ParseInt(string(crudo), 10, 64)
 	case "BLOB":
 		var texto string
