@@ -1,16 +1,18 @@
+<p align="center"><b>English</b> · <a href="https://github.com/OmarAguilar22/gerasql-go/blob/master/README.es.md">Español</a></p>
+
 # gerasql-go
 
-Conector de GeraSQL para Go 1.21 o posterior. No tiene dependencias.
+GeraSQL connector for Go 1.21 or later. It has no dependencies.
 
-## Instalar
+## Install
 
 ```
 go get github.com/OmarAguilar22/gerasql-go
 ```
 
-## Usar
+## Use
 
-El servidor debe estar en marcha y escuchando por red. La huella la muestra al arrancar, y la clave de red está en su archivo `llave.red`. No escribas la clave ni la contraseña en el código.
+The server must be running and listening on the network. It shows the fingerprint (`huella`) when it starts, and the network key is in its `llave.red` file. Do not write the key or the password in your code.
 
 ```go
 import gerasql "github.com/OmarAguilar22/gerasql-go"
@@ -26,28 +28,32 @@ if err != nil {
 defer db.Close()
 
 r, err := db.Query("SELECT * FROM pedidos WHERE cliente = ?", nombre)
-// r.Filas en un SELECT; r.Mensaje en lo demás
+// r.Filas for a SELECT; r.Mensaje for anything else
 ```
 
-- Pasa los valores con `?`, sin comillas. **No pegues en el SQL datos escritos por un usuario:** permitiría una inyección SQL.
-- No es un driver de `database/sql`.
-- Si dos columnas se llaman igual, solo queda la última: usa `AS`.
-- Una conexión atiende una consulta a la vez; las demás esperan su turno.
+- Pass values with `?`, without quotes. **Do not paste user input into the SQL:** it would allow SQL injection.
+- It is not a `database/sql` driver.
+- If two columns have the same name, only the last one is kept: use `AS`.
+- A connection handles one query at a time; the others wait their turn.
 
 | GeraSQL | Go |
 |---|---|
-| `INT` y `BIGINT`, `FLOAT`, `BOOL` | `int64`, `float64`, `bool` |
+| `INT` and `BIGINT`, `FLOAT`, `BOOL` | `int64`, `float64`, `bool` |
 | `JSON` | `json.RawMessage` |
 | `BLOB` | `[]byte` |
-| `DECIMAL`, fechas, `UUID` y `TEXT` | `string` |
+| `DECIMAL`, dates, `UUID` and `TEXT` | `string` |
 | `NULL` | `nil` |
 
-## Probar
+## Test
 
-Las pruebas necesitan un servidor de verdad. Desde la carpeta de GeraSQL, ya compilado:
+The tests need a real server. From the GeraSQL folder, already compiled:
 
 ```
 java -cp "target/classes;target/test-classes" com.gerasql.ConectorCheck go test -C ../gerasql-go -count=1 .
 ```
 
-En Linux y macOS, el separador es `:` en vez de `;`.
+On Linux and macOS, the separator is `:` instead of `;`.
+
+## License
+
+[MIT](https://github.com/OmarAguilar22/gerasql-go/blob/master/LICENSE): anyone can use, modify and distribute it.
